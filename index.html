@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182b3a">
+  <title>Reservas ESAD Sevilla</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">ESAD</div>
+    <div class="brand-copy"><strong>Reservas ESAD Sevilla</strong><span>Gestión de espacios</span></div>
+    <div class="profile"><span class="avatar">JA</span><span>Entorno de demostración</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">ESCUELA SUPERIOR DE ARTE DRAMÁTICO DE SEVILLA</p>
+        <h1>Reserva de espacios</h1>
+        <p class="muted">Consulta la disponibilidad y gestiona las solicitudes de uso de los espacios de la Escuela.</p>
+      </div>
+      <button class="primary" id="newRequestTop">＋ Nueva solicitud</button>
+    </section>
+
+    <nav class="tabs" aria-label="Secciones principales">
+      <button class="tab active" data-view="calendar">Calendario</button>
+      <button class="tab" data-view="my">Mis reservas</button>
+      <button class="tab" data-view="admin">Autorizaciones</button>
+    </nav>
+
+    <section id="calendarView" class="view">
+      <div class="section-head">
+        <div><h2>Disponibilidad de espacios</h2><p class="muted">Vista semanal · De lunes a viernes</p></div>
+        <div class="week-controls"><button class="icon-btn" id="prevWeek" aria-label="Semana anterior">‹</button><strong id="weekLabel"></strong><button class="icon-btn" id="nextWeek" aria-label="Semana siguiente">›</button></div>
+      </div>
+      <div class="filters">
+        <label>Buscar espacio<input id="roomSearch" type="search" placeholder="Nombre del aula…"></label>
+        <label>Tipo de espacio<select id="roomType"><option value="all">Todos</option><option value="ordinary">Préstamo ordinario</option><option value="special">Requiere visto bueno</option></select></label>
+        <label>Jornada<select id="shiftFilter"><option value="all">Todo el día</option><option value="morning">Mañana · 09:00–15:00</option><option value="afternoon">Tarde · 15:30–21:30</option></select></label>
+      </div>
+      <div class="legend"><span><i class="dot available"></i> Disponible (orientativo)</span><span><i class="dot pending"></i> Pendiente</span><span><i class="dot approved"></i> Autorizada</span><span><i class="dot blocked"></i> Bloqueo</span></div>
+      <div id="roomList" class="room-list"></div>
+    </section>
+
+    <section id="myView" class="view hidden">
+      <div class="section-head"><div><h2>Mis reservas</h2><p class="muted">Solicitudes creadas en esta demostración.</p></div><button class="primary" id="newRequestMine">＋ Nueva solicitud</button></div>
+      <div id="myReservations" class="reservation-list empty-state">Todavía no has enviado solicitudes.</div>
+    </section>
+
+    <section id="adminView" class="view hidden">
+      <div class="section-head"><div><h2>Autorizaciones</h2><p class="muted">Vista de ejemplo para Secretaría y Conserjería.</p></div><span class="pill warning">Modo demostración</span></div>
+      <div class="notice"><strong>Flujo de autorización:</strong> en los ocho espacios especiales, primero interviene cualquiera de los profesores responsables. Secretaría puede autorizar directamente sin esperar ese visto bueno. La autorización definitiva también puede realizarla Conserjería.</div>
+      <div id="adminReservations" class="reservation-list empty-state">No hay solicitudes pendientes.</div>
+    </section>
+  </main>
+
+  <dialog id="requestDialog">
+    <form id="requestForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">NUEVA SOLICITUD</p><h2>Solicitar un espacio</h2></div><button type="button" class="icon-btn" id="closeDialog" aria-label="Cerrar">×</button></div>
+      <label>Espacio<select id="requestRoom" required></select></label>
+      <div class="two-col">
+        <label>Fecha<input id="requestDate" type="date" required></label>
+        <label>Jornada<select id="requestShift"><option value="morning">Mañana</option><option value="afternoon">Tarde</option></select></label>
+      </div>
+      <div class="two-col">
+        <label>Hora de inicio<input id="startTime" type="time" value="09:00" required></label>
+        <label>Hora de fin<input id="endTime" type="time" value="11:00" required></label>
+      </div>
+      <label>Motivo de la solicitud<input id="requestReason" type="text" placeholder="Ensayo, trabajo de clase, reunión…" required maxlength="180"></label>
+      <label>Observaciones<textarea id="requestNotes" rows="3" placeholder="Información adicional (opcional)"></textarea></label>
+      <div id="specialHint" class="notice hidden"></div>
+      <p class="form-footnote">Esta demostración no envía solicitudes reales ni comprueba la disponibilidad en el servidor.</p>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Cancelar</button><button type="submit" class="primary">Enviar solicitud de prueba</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" class="toast" aria-live="polite"></div>
+  <footer>Reservas ESAD Sevilla · Prototipo inicial · No utilizar para reservas reales</footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
